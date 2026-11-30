@@ -18,7 +18,7 @@ export default [
     },
   },
   {
-    files: ["astro.config.mjs", "tailwind.config.mjs"],
+    files: ["astro.config.mjs"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

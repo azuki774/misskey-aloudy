@@ -1,32 +1,44 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Theme tokens resolve to runtime CSS variables so the light/dark
+   `prefers-color-scheme` overrides below keep applying at runtime. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-fg: var(--fg);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-hover: var(--accent-hover);
+}
 
 :root {
   color-scheme: light dark;
 
-  --color-bg: #f9fafb;
-  --color-bg-subtle: rgb(255 255 255 / 0.8);
-  --color-fg: #111827;
-  --color-fg-subtle: #1f2937;
-  --color-fg-muted: #6b7280;
-  --color-border: #e5e7eb;
-  --color-accent-bg: #111827;
-  --color-accent-fg: #ffffff;
-  --color-accent-hover: #f3f4f6;
+  --bg: #f9fafb;
+  --bg-subtle: rgb(255 255 255 / 0.8);
+  --fg: #111827;
+  --fg-subtle: #1f2937;
+  --fg-muted: #6b7280;
+  --border: #e5e7eb;
+  --accent-bg: #111827;
+  --accent-fg: #ffffff;
+  --accent-hover: #f3f4f6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #030712;
-    --color-bg-subtle: rgb(17 24 39 / 0.8);
-    --color-fg: #f3f4f6;
-    --color-fg-subtle: #d1d5db;
-    --color-fg-muted: #9ca3af;
-    --color-border: #1f2937;
-    --color-accent-bg: #f3f4f6;
-    --color-accent-fg: #111827;
-    --color-accent-hover: #1f2937;
+    --bg: #030712;
+    --bg-subtle: rgb(17 24 39 / 0.8);
+    --fg: #f3f4f6;
+    --fg-subtle: #d1d5db;
+    --fg-muted: #9ca3af;
+    --border: #1f2937;
+    --accent-bg: #f3f4f6;
+    --accent-fg: #111827;
+    --accent-hover: #1f2937;
   }
 }
 
