@@ -15,6 +15,11 @@ RUN corepack enable \
     && pnpm run build \
     && pnpm prune --prod --ignore-scripts
 
+# esbuild platform binaries are build-time only (Go binaries carrying
+# stdlib CVE findings); nothing imports them at runtime.
+RUN rm -rf node_modules/.pnpm/@esbuild+* \
+    && find node_modules -xtype l -delete
+
 FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121 AS runner
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
