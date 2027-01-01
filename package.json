@@ -39,7 +39,7 @@
   },
   "pnpm": {
     "overrides": {
-      "js-yaml": "4.3.2",
+      "js-yaml": "4.3.3",
       "nanoid": "3.3.18",
       "postcss": "8.5.23",
       "postcss-selector-parser": "7.1.8",
